@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cristina Dumitrascu · Fractional product lead & advisor</title>
+<meta name="description" content="Fractional product lead & advisor. Monetisation, retention & economy, 13+ yrs in F2P mobile games. AI adoption & process design.">
+<meta name="theme-color" content="#24133f">
+<meta property="og:title" content="Cristina Dumitrascu">
+<meta property="og:description" content="Fractional product lead & advisor · 13+ yrs in F2P mobile games">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#24133f; --bg2:#3a1c5e;
+    --ink:#fff6e9; --soft:#d9cbef;
+    --coral:#ff6b6b; --sun:#ffd166; --mint:#2ee6a8; --sky:#5ccbff; --pink:#ff5fb7; --grape:#9b7bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#170b2b}
+  html,body{height:100%}
+  body{
+    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(120% 80% at 50% 0%,var(--bg2) 0%,var(--bg1) 60%,#170b2b 100%);
+    min-height:100dvh; overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* floating gems */
+  #board{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .gem{
+    position:absolute;width:var(--s);height:var(--s);
+    pointer-events:auto;cursor:pointer;border:0;
+    animation:float var(--d) ease-in-out infinite alternate;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));
+    transition:transform .25s;
+  }
+  .gem::after{content:"";position:absolute;left:18%;top:14%;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-20deg)}
+  .gem.sq{border-radius:28%}
+  .gem.ci{border-radius:50%}
+  .gem.di{border-radius:22%;transform:rotate(45deg)}
+  .gem.pop{animation:pop .35s forwards!important}
+  @keyframes float{from{translate:0 0}to{translate:var(--x) var(--y)}}
+  @keyframes pop{50%{scale:1.5;opacity:.9}100%{scale:0;opacity:0}}
+  .spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:5;animation:spark .6s ease-out forwards}
+  @keyframes spark{to{translate:var(--tx) var(--ty);opacity:0;scale:.3}}
+
+  main{position:relative;z-index:1;pointer-events:none;max-width:440px;margin:0 auto;padding:56px 22px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  main a,main button{pointer-events:auto}
+  .avatar{
+    width:104px;height:104px;border-radius:32px;display:grid;place-items:center;
+    font-family:Fredoka,sans-serif;font-weight:700;font-size:40px;color:#24133f;
+    background:conic-gradient(from 200deg,var(--sun),var(--coral),var(--pink),var(--grape),var(--sky),var(--mint),var(--sun));
+    box-shadow:0 14px 40px rgba(255,95,183,.35);
+    animation:wobble 5s ease-in-out infinite;
+  }
+  .avatar span{background:var(--ink);width:82px;height:82px;border-radius:24px;display:grid;place-items:center}
+  @keyframes wobble{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+  h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:34px;line-height:1.05;margin-top:22px;letter-spacing:.2px}
+  .title{margin-top:8px;font-size:17px;font-weight:500;color:var(--sun)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .chip{font-size:13.5px;font-weight:500;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .chip i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:7px;vertical-align:1px}
+  .sub{margin-top:14px;color:var(--soft);font-size:15px;line-height:1.45}
+  .sub b{color:var(--ink);font-weight:700}
+
+  .save{
+    margin-top:28px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:18px;border-radius:20px;text-decoration:none;
+    font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;color:#24133f;
+    background:linear-gradient(135deg,var(--sun),#ffb347);
+    box-shadow:0 6px 0 #c9861c,0 16px 30px rgba(255,179,71,.3);
+    transition:transform .12s,box-shadow .12s;
+  }
+  .save:active{transform:translateY(5px);box-shadow:0 1px 0 #c9861c,0 8px 18px rgba(255,179,71,.25)}
+  .grid{margin-top:16px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tile{
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:18px;
+    text-decoration:none;color:var(--ink);background:#2f1b50;border:1px solid rgba(255,255,255,.12);
+    font-weight:500;font-size:15px;text-align:left;transition:transform .15s,background .15s;
+  }
+  .tile:hover{background:#3a2361}
+  .tile:active{transform:scale(.96)}
+  .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+  .ic svg{width:20px;height:20px;fill:#24133f}
+  .tile small{display:block;color:var(--soft);font-size:12.5px;font-weight:400;margin-top:2px}
+
+  .hint{margin-top:26px;font-size:12.5px;color:rgba(217,203,239,.6)}
+  .toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;opacity:0;z-index:10;background:var(--ink);color:#24133f;font:600 15px Fredoka,sans-serif;padding:10px 18px;border-radius:999px;transition:.3s;pointer-events:none}
+  .toast.on{opacity:1;translate:-50% 0}
+
+
+  @media (prefers-reduced-motion:reduce){.gem,.avatar{animation:none}}
+</style>
+</head>
+<body>
+<div id="board" aria-hidden="true"></div>
+
+<main>
+  <div class="avatar"><span>CD</span></div>
+  <h1>Cristina Dumitrascu</h1>
+  <div class="title">Fractional product lead & advisor</div>
+
+  <div class="chips">
+    <span class="chip"><i style="background:var(--coral)"></i>monetisation</span>
+    <span class="chip"><i style="background:var(--mint)"></i>retention</span>
+    <span class="chip"><i style="background:var(--sky)"></i>economy</span>
+  </div>
+  <p class="sub"><b>13+ yrs</b> in F2P mobile games<br>AI adoption & process design</p>
+
+  <a class="save" href="cristina-dumitrascu.vcf" download="Cristina Dumitrascu.vcf">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#24133f"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h11.3a6 6 0 0 1 4.7-6.8A10 10 0 0 0 12 14Zm7 1v3h-3v2h3v3h2v-3h3v-2h-3v-3h-2Z"/></svg>
+    Save contact
+  </a>
+
+  <div class="grid">
+    <a class="tile" href="https://www.linkedin.com/in/cristinadumitrascu01/" target="_blank" rel="noopener">
+      <span class="ic" style="background:var(--sky)"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></svg></span>
+      <span>LinkedIn<small>let's connect</small></span>
+    </a>
+    <a class="tile" href="https://cristinaddumitrascu.github.io/one-pager/" target="_blank" rel="noopener">
+      <span class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 12v2h10v-2H7Zm0 4v2h7v-2H7Z"/></svg></span>
+      <span>One pager<small>what I do</small></span>
+    </a>
+    <a class="tile" href="mailto:cristinaddumitrascu@gmail.com">
+      <span class="ic" style="background:var(--mint)"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V8l8 5 8-5v-.7l-8 4.9Z"/></svg></span>
+      <span>Email<small>say hi</small></span>
+    </a>
+    <a class="tile" href="https://wa.me/40725079354" target="_blank" rel="noopener">
+      <span class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></span>
+      <span>WhatsApp<small>+40 725 079 354</small></span>
+    </a>
+  </div>
+
+  <p class="hint">psst… tap the gems</p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const colors = ["#ff6b6b","#ffd166","#2ee6a8","#5ccbff","#ff5fb7","#9b7bff"];
+  const shapes = ["sq","ci","di"];
+  const board = document.getElementById("board");
+  const toast = document.getElementById("toast");
+  const lines = ["nice combo ✦","sweet match!","+3 retention","cascade!","level up ✦","that's the loop"];
+  let popped = 0, tTimer;
+  const rnd = (a,b) => a + Math.random()*(b-a);
+
+  function spawn(){
+    const g = document.createElement("button");
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    g.className = "gem " + shapes[Math.floor(Math.random()*3)];
+    g.setAttribute("aria-label","gem");
+    const s = rnd(20,34);
+    g.style.cssText = `--s:${s}px;--d:${rnd(3,6)}s;--x:${rnd(-8,8)}px;--y:${rnd(-30,30)}px;left:${Math.random()<.5?rnd(0,7):rnd(88,94)}vw;top:${rnd(3,94)}vh;background:linear-gradient(145deg,${c},${c}cc)`;
+    g.dataset.c = c;
+    g.addEventListener("click", e => pop(g, e));
+    board.appendChild(g);
+  }
+  function pop(g, e){
+    if (g.classList.contains("pop")) return;
+    g.classList.add("pop");
+    const r = g.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    for (let i=0;i<8;i++){
+      const s = document.createElement("span"); s.className="spark";
+      const a = i/8*Math.PI*2, d = rnd(30,60);
+      s.style.cssText = `left:${cx}px;top:${cy}px;background:${g.dataset.c};--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d}px`;
+      document.body.appendChild(s); setTimeout(()=>s.remove(),650);
+    }
+    if (navigator.vibrate) navigator.vibrate(12);
+    setTimeout(()=>{ g.remove(); spawn(); },380);
+    popped++;
+    if (popped % 3 === 0) say(lines[(popped/3-1) % lines.length]);
+  }
+  function say(t){
+    toast.textContent = t; toast.classList.add("on");
+    clearTimeout(tTimer); tTimer = setTimeout(()=>toast.classList.remove("on"),1400);
+  }
+  const n = window.innerWidth < 500 ? 9 : 14;
+  for (let i=0;i<n;i++) spawn();
+
+})();
+</script>
+</body>
+</html>
